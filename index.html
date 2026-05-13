@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Boy 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #f0f2f5; /* Warna abu-abu halus buat background kalau dibuka di Laptop/PC */
+            font-family: 'Quicksand', sans-serif;
+            color: #1c315e;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Container FULL LAYAR (Cocok buat HP) */
+        .app-container {
+            width: 100%;
+            max-width: 450px; /* Biar kalau dibuka di laptop tetep proporsional (gak melebar banget) */
+            height: 100vh; /* Tinggi full layar HP */
+            background: #ffffff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            /* Hilangkan border-radius dan box-shadow biar menyatu sama ujung layar HP */
+        }
+
+        /* Layar (Screens) */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding: 30px 25px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .screen.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Gambar/Gif Cute */
+        .cute-gif { width: 140px; margin-bottom: 15px; }
+        .photo-frame { 
+            width: 100%; 
+            max-width: 280px; 
+            aspect-ratio: 1 / 1; 
+            object-fit: cover; 
+            border-radius: 16px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08); 
+        }
+
+        h2 { font-size: 1.4rem; margin-bottom: 10px; color: #1c315e; line-height: 1.4; }
+        p { font-size: 0.95rem; color: #576574; margin-bottom: 20px; line-height: 1.5; }
+
+        /* Tombol Modern */
+        .btn {
+            background: #f0f4f8;
+            color: #1c315e;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 8px;
+            width: 100%;
+            max-width: 250px;
+        }
+        .btn:hover, .btn-primary { 
+            background: #1c315e; 
+            color: #fff; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(28, 49, 94, 0.2);
+        }
+
+        /* --- SCREEN 1: NUMPAD PIN --- */
+        .pin-dots { display: flex; gap: 15px; margin: 10px 0 40px 0; }
+        .dot { width: 15px; height: 15px; border: 2px solid #1c315e; border-radius: 50%; transition: 0.2s; }
+        .dot.filled { background: #1c315e; }
+        
+        .numpad { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 20px; 
+            width: 100%; 
+            max-width: 300px;
+        }
+        .num-btn {
+            background: #f8fafd; 
+            border: none; 
+            font-size: 1.5rem; 
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700; 
+            color: #1c315e; 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .num-btn:active { background: #e0eafc; transform: scale(0.9); }
+        .clue-text { margin-top: 35px; font-size: 0.9rem; color: #7f8fa6; font-weight: 700; }
+
+        /* --- SCREEN MUSIC (SPOTIFY FAKE UI) --- */
+        .spotify-card {
+            background: linear-gradient(135deg, #4b2e3e, #2a1b24); 
+            width: 100%; 
+            border-radius: 16px; 
+            padding: 20px; 
+            color: white;
+            text-align: left; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+            margin-bottom: 30px;
+        }
+        .spotify-card img { width: 90px; height: 90px; border-radius: 10px; float: left; margin-right: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .sp-title { font-size: 1.1rem; font-weight: 700; margin-top: 5px; }
+        .sp-artist { font-size: 0.9rem; color: #dcdde1; margin-top: 4px; }
+        .sp-controls { clear: both; display: flex; justify-content: center; align-items: center; gap: 25px; margin-top: 25px; }
+        .sp-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
+        .sp-btn:hover { transform: scale(1.1); }
+        .sp-play { font-size: 3rem; }
+
+        /* --- SCREEN LETTER (TYPING EFFECT) --- */
+        .letter-container {
+            flex: 1;
+            width: 100%;
+            overflow-y: auto;
+            text-align: left;
+            background: #f8fafd;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e0eafc;
+        }
+        #letterText { font-size: 1.05rem; line-height: 1.7; color: #3d4a60; }
+        
+        .floating-emoji { position: absolute; pointer-events: none; z-index: 0; opacity: 0.6; animation: floatUp linear forwards; }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div id="screen1" class="screen active">
+            <img src="3.jpg" class="cute-gif">
+            <h2>Hi love, ayo tebak passwordnya, I bet u knoww!!</h2>
+            
+            <div class="pin-dots">
+                <div class="dot" id="dot1"></div><div class="dot" id="dot2"></div><div class="dot" id="dot3"></div>
+                <div class="dot" id="dot4"></div><div class="dot" id="dot5"></div><div class="dot" id="dot6"></div>
+            </div>
+
+            <div class="numpad">
+                <button class="num-btn" onclick="addPin('1')">1</button>
+                <button class="num-btn" onclick="addPin('2')">2</button>
+                <button class="num-btn" onclick="addPin('3')">3</button>
+                <button class="num-btn" onclick="addPin('4')">4</button>
+                <button class="num-btn" onclick="addPin('5')">5</button>
+                <button class="num-btn" onclick="addPin('6')">6</button>
+                <button class="num-btn" onclick="addPin('7')">7</button>
+                <button class="num-btn" onclick="addPin('8')">8</button>
+                <button class="num-btn" onclick="addPin('9')">9</button>
+                <button class="num-btn" style="visibility: hidden;">.</button>
+                <button class="num-btn" onclick="addPin('0')">0</button>
+                <button class="num-btn" onclick="deletePin()"><i class="fas fa-backspace"></i></button>
+            </div>
+            <p class="clue-text">clue : your birthday (DDMMYY)</p>
+        </div>
+
+        <div id="screen2" class="screen">
+            <img src="4.jpg" class="cute-gif">
+            <h2>hi, ganteng 🫶</h2>
+            <button class="btn btn-primary" onclick="nextScreen(3)">tap disini &lt;3</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <img src="1.jpg" class="cute-gif" id="readyGif">
+            <h2 id="readyText">are you readyy to open thisss?</h2>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px; width: 100%; align-items: center;">
+                <button class="btn btn-primary" id="btnYes" onclick="nextScreen(4)">yesss</button>
+                <button class="btn" id="btnNo" onclick="angryState()">noo</button>
+            </div>
+        </div>
+
+        <div id="screen4" class="screen">
+            <img src="2.jpg" class="cute-gif">
+            <h2>Today, this handsome boy turns [Umur Dia]! happy birthday, my love 🤍</h2>
+            <button class="btn btn-primary" onclick="nextScreen(5)">open it &lt;3</button>
+        </div>
+
+        <div id="screen5" class="screen">
+            <img src="3.jpg" class="photo-frame">
+            <h2>This was our first picture, a moment I'll always remember 🤍</h2>
+            <button class="btn btn-primary" onclick="nextScreen(6)">klik ini &lt;3</button>
+        </div>
+
+        <div id="screen6" class="screen">
+            <img src="2.jpg" class="photo-frame">
+            <h2>Thank you for being part of my days and making them feel special. You deserve the world!</h2>
+            <button class="btn btn-primary" onclick="nextScreen(7)">lanjut 👉</button>
+        </div>
+
+        <div id="screen7" class="screen">
+            <img src="4.jpg" class="cute-gif" style="width:110px;">
+            <h2>our song 🎵</h2>
+            
+            <div class="spotify-card">
+                <img src="2.jpg">
+                <div class="sp-title">Judul Lagu Kalian</div>
+                <div class="sp-artist">Nama Penyanyi</div>
+                
+                <div class="sp-controls">
+                    <button class="sp-btn"><i class="fas fa-step-backward"></i></button>
+                    <button class="sp-btn sp-play" onclick="toggleMusic()"><i class="fas fa-play-circle" id="playIcon"></i></button>
+                    <button class="sp-btn"><i class="fas fa-step-forward"></i></button>
+                </div>
+            </div>
+
+            <audio id="myAudio" loop>
+                <source src="song.mp3" type="audio/mpeg">
+            </audio>
+
+            <button class="btn btn-primary" onclick="startLetter()">Lanjut baca surat 💌</button>
+        </div>
+
+        <div id="screen8" class="screen">
+            <h2 style="text-align: left; width: 100%; margin-bottom: 15px;">Happy birthday, my love 🤍</h2>
+            
+            <div class="letter-container">
+                <div id="letterText"></div>
+            </div>
+
+            <button class="btn btn-primary" onclick="location.reload()" style="width: 100%; z-index: 10;">Kembali ke Awal</button>
+        </div>
+
+    </div>
+
+    <script>
+        // ================= 1. LOGIKA NUMPAD PIN =================
+        let currentPin = "";
+        const correctPin = "120500"; // GANTI DENGAN TANGGAL LAHIR DIA
+
+        function updateDots() {
+            for(let i=1; i<=6; i++) {
+                let dot = document.getElementById('dot' + i);
+                if(i <= currentPin.length) dot.classList.add('filled');
+                else dot.classList.remove('filled');
+            }
+        }
+
+        function addPin(num) {
+            if(currentPin.length < 6) {
+                currentPin += num;
+                updateDots();
+                if(currentPin.length === 6) {
+                    setTimeout(() => {
+                        if(currentPin === correctPin) {
+                            nextScreen(2);
+                        } else {
+                            alert("Salah wleee! Inget-inget lagi ulang tahun kamu 😜");
+                            currentPin = "";
+                            updateDots();
+                        }
+                    }, 300);
+                }
+            }
+        }
+
+        function deletePin() {
+            currentPin = currentPin.slice(0, -1);
+            updateDots();
+        }
+
+        // ================= 2. LOGIKA PINDAH LAYAR =================
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+        }
+
+        // ================= 3. LOGIKA TOMBOL "NO" =================
+        function angryState() {
+            document.getElementById('readyGif').src = "https://media.tenor.com/uGzJ-R8bXl8AAAAj/bugcat-capoo.gif"; 
+            document.getElementById('readyText').innerHTML = "OH GITU SEKARANG SAMA AKU? 😡<br><span style='font-size:0.9rem; color:#7f8fa6; font-weight:normal;'>klik yesss cepetan!</span>";
+            document.getElementById('btnNo').style.display = 'none';
+        }
+
+        // ================= 4. LOGIKA MUSIK SPOTIFY =================
+        let audio = document.getElementById("myAudio");
+        let isPlaying = false;
+
+        function toggleMusic() {
+            let icon = document.getElementById("playIcon");
+            if(isPlaying) {
+                audio.pause();
+                icon.classList.remove('fa-pause-circle');
+                icon.classList.add('fa-play-circle');
+            } else {
+                audio.play();
+                icon.classList.remove('fa-play-circle');
+                icon.classList.add('fa-pause-circle');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // ================= 5. LOGIKA SURAT NGETIK & EMOJI =================
+        const suratMessage = `On your special day, I just want to remind you how grateful I am to have you in my life. Thank you for being the amazing person you are—kind, loving, and always making everything feel a little warmer just by being around.\n\nI hope this new year of your life brings you happiness, peace, and all the good things you've been wishing for. May every step you take feel lighter, and may you always be surrounded by love and people who truly care about you. You deserve so much more than you realize.\n\nI'm thankful I get to celebrate you, today and hopefully many days after this. I look forward to creating more memories with you, growing together, and loving you in all the simple ways that matter most.\n\nHappy birthday sayang! 💙✨`;
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < suratMessage.length) {
+                let char = suratMessage.charAt(i);
+                if(char === '\n') {
+                    document.getElementById("letterText").innerHTML += "<br>";
+                } else {
+                    document.getElementById("letterText").innerHTML += char;
+                }
+                i++;
+                
+                let container = document.querySelector(".letter-container");
+                container.scrollTop = container.scrollHeight;
+                setTimeout(typeWriter, 40); 
+            }
+        }
+
+        function createFloatingEmojis() {
+            const container = document.querySelector('.app-container');
+            setInterval(() => {
+                let emoji = document.createElement('div');
+                emoji.classList.add('floating-emoji');
+                emoji.innerHTML = ['💙', '✨', '💫', '🫶'][Math.floor(Math.random() * 4)];
+                emoji.style.left = Math.random() * 90 + '%';
+                emoji.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(emoji);
+                setTimeout(() => emoji.remove(), 7000);
+            }, 400);
+        }
+
+        function startLetter() {
+            nextScreen(8);
+            if(i === 0) { 
+                typeWriter();
+                createFloatingEmojis();
+            }
+        }
+    </script>
+</body>
+</html>
